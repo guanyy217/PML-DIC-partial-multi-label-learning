@@ -1,0 +1,29 @@
+# PML-DIC · Partial Multi-Label Learning
+
+This release reproduces the Birds entries of the ICME 2027 paper *Partial Multi-Label Learning with Direct and Indirect Comparisons*. Birds contains 645 recordings, 260 precomputed features and 19 labels. The example uses the five original outer folds and the two candidate ambiguity levels printed in Table 1.
+
+```bash
+python -m pip install torch==2.12.1 --index-url https://download.pytorch.org/whl/cpu
+python -m pip install -r requirements.txt
+python prepare_data.py
+python reproduce.py
+```
+
+Tested on Windows with CPython 3.13.9 and CPU PyTorch 2.12.1. The data setup downloads and verifies the public [Birds ARFF from OpenML](https://www.openml.org/d/40588), converts the nominal location attribute to its zero-based ARFF index and applies the two frozen candidate additions bundled in `data/candidate_additions.npz`. The observed candidates and the evaluation labels are saved separately. No audio recordings are copied. You can supply the same downloaded ARFF as a local file with `python prepare_data.py --arff birds.arff`.
+
+Dataset authors and citation are documented by [Mulan](https://mulan.sourceforge.net/datasets-mlc.html). See F. Briggs et al., *Acoustic classification of multiple simultaneous bird species: A multi-instance multi-label approach*, JASA 131(6), 2012. The MIT license in this repository applies to the algorithm and scripts.
+
+## Expected results
+
+Percentages are means over the five frozen folds. Table 1 prints AP and RL. The evaluation script also checks all five archived metrics for every fold.
+
+| Candidate ambiguity | AP ↑ | RL ↓ | OE ↓ | Coverage ↓ | AUC ↑ |
+|---|---:|---:|---:|---:|---:|
+| 100% | 61.59 | 18.73 | 41.03 | 13.46 | 73.76 |
+| 200% | 58.86 | 18.81 | 44.58 | 13.53 | 74.07 |
+
+## Parameters
+
+For exact reproduction use the validation-selected values recorded in `data/reference.json`. The rows give the kernel family (`G` or `N`), bandwidth factor, ridge coefficient and exponent η. The original procedure uses binary candidate sets for four-block training-side selection. The included runner uses the already selected values and then refits the kernel model from scratch. Test labels are read after predictions are written. No historical predictions are inputs to the learner.
+
+For a new dataset use the search candidates `GATE`, `RIDGE` and `EXP` in `learner.py` with the candidate-utility criterion in `tune.py`. Select a configuration within the training fold. On Birds, the normalized-distance kernel with factor 0.25–1 and ridge 0.25–1 is a starting range supported by the selected configurations. The exact frozen values differ across folds and ambiguity conditions.
