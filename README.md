@@ -1,5 +1,17 @@
 # PML-DIC · Partial Multi-Label Learning
 
+## Reproduce the figures
+
+[绘图代码、数据和中文说明](figures/README.md) · [Plotting inputs and Python scripts](figures/)
+
+Use a separate Python environment for the plotting dependencies. From the repository root, run
+
+~~~bash
+python -m pip install -r figures/requirements.txt
+python figures/reproduce.py --out plots
+~~~
+
+
 This release reproduces the Birds entries of the ICME 2027 paper *Partial Multi-Label Learning with Direct and Indirect Comparisons*. Birds contains 645 recordings, 260 precomputed features and 19 labels. The example uses the five original outer folds and the two candidate ambiguity levels printed in Table 1.
 
 ```bash

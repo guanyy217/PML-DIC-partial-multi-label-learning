@@ -1,0 +1,27 @@
+{
+  "labels": [
+    "sea",
+    "sunset",
+    "trees",
+    "mountain"
+  ],
+  "images": [
+    {
+      "file": "sea.jpg",
+      "title": "(a)  Sea at sunset",
+      "relevant": [
+        "sea",
+        "sunset"
+      ]
+    },
+    {
+      "file": "palms.jpg",
+      "title": "(b)  Sea at sunset with trees",
+      "relevant": [
+        "sea",
+        "sunset",
+        "trees"
+      ]
+    }
+  ]
+}
