@@ -39,6 +39,18 @@ Percentages are means over the five frozen folds. Table 1 prints AP and RL. The 
 
 To check the table, group the output by ambiguity level, average the five values of each metric and multiply by 100 before rounding. The ten fits cover one dataset. Assessing the contribution of indirect comparisons requires the matched controls in Table 2.
 
+## How to handle examples with no relevant labels
+
+Coverage in Figure 2 is the last relevant rank minus one, divided by the number of labels. The archived convention sets the rank to zero for an empty truth set, so such an example contributes −1/q. Birds contains 294 of these examples among 645 rows and has 19 labels.
+
+Run the following command from the repository root. It uses the [fold scores](figures/data/scores_by_fold.csv) and [aggregate fold counts](data/coverage_counts.csv). No features, individual labels or model fits are needed.
+
+~~~bash
+python coverage_check.py
+~~~
+
+For Birds at 100% ambiguity, the original mean is 13.46%. Assigning zero loss to empty truth sets gives 15.85%. Omitting those examples gives 29.12%. Apply each change **within each fold** before averaging the five folds. Although absolute values can change, the ordering of all eight methods is unchanged within each of the 29 settings. This is a post hoc check of Coverage only.
+
 ## Parameters
 
 For exact reproduction use the validation-selected values recorded in `data/reference.json`. The rows give the kernel family (`G` or `N`), bandwidth factor, ridge coefficient and exponent η. The original procedure uses binary candidate sets for four-block training-side selection. The included runner uses the already selected values and then refits the kernel model from scratch. Test labels are read after predictions are written. No historical predictions are inputs to the learner.
