@@ -13,8 +13,9 @@ python -m pip install -r figures/requirements.txt
 python figures/reproduce.py --out plots
 ~~~
 
+## Reproduce the Birds results
 
-This release reproduces the Birds entries of the ICME 2027 paper *Partial Multi-Label Learning with Direct and Indirect Comparisons*. Birds contains 645 recordings, 260 precomputed features and 19 labels. The example uses the five original outer folds and the two candidate ambiguity levels printed in Table 1.
+This release reproduces the Birds entries in Table 1 of *Direct and Indirect Label Comparisons for Partial Multi-Label Learning*. Birds contains 645 recordings, 260 precomputed features and 19 labels. The example uses five frozen outer folds at each of the two candidate ambiguity levels.
 
 ```bash
 python -m pip install torch==2.12.1 --index-url https://download.pytorch.org/whl/cpu
@@ -35,6 +36,8 @@ Percentages are means over the five frozen folds. Table 1 prints AP and RL. The 
 |---|---:|---:|---:|---:|---:|
 | 100% | 61.59 | 18.73 | 41.03 | 13.46 | 73.76 |
 | 200% | 58.86 | 18.81 | 44.58 | 13.53 | 74.07 |
+
+To check the table, group the output by ambiguity level, average the five values of each metric and multiply by 100 before rounding. The ten fits cover one dataset. Assessing the contribution of indirect comparisons requires the matched controls in Table 2.
 
 ## Parameters
 
